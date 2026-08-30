@@ -1,0 +1,41 @@
+# Build output
+target/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# Logs
+*.log
+logs/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+application-secrets.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local runtime data
+uploads/
+*.pid
+
+# Maven wrapper (keep the jar out unless explicitly added)
+.mvn/wrapper/maven-wrapper.jar
+
+# Test / coverage output
+.jacoco/
+jacoco.exec
+dependency-check-report.html

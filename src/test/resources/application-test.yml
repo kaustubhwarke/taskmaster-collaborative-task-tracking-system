@@ -1,0 +1,36 @@
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+management:
+  tracing:
+    enabled: false
+
+logging:
+  level:
+    com.taskmaster: INFO
+    org.testcontainers: WARN
+
+taskmaster:
+  ai:
+    enabled: true
+    provider: noop
+  storage:
+    # Small on purpose so tests can trigger the oversized-file rejection without allocating a
+    # real 20MB+ byte array. Every other attachment test uploads content well under this.
+    max-file-size-bytes: 1024
+  security:
+    jwt:
+      secret: test-secret-key-for-jwt-signing-must-be-at-least-256-bits-long-0123456789
+    # High limits so the many register/login calls across the full integration suite (which all
+    # share one client IP within the same JVM) don't trip each other's rate limit. The 429
+    # behavior itself is covered in isolation by RateLimitingFilterTest with tight limits.
+    rate-limit:
+      login:
+        capacity: 100000
+        refill-per-minute: 100000
+      register:
+        capacity: 100000
+        refill-per-minute: 100000

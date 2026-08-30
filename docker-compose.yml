@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: taskmaster
+      POSTGRES_USER: ${DB_USERNAME:-taskmaster}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-taskmaster}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-taskmaster}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_USERNAME: ${DB_USERNAME:-taskmaster}
+      DB_PASSWORD: ${DB_PASSWORD:-taskmaster}
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-in-production-min-256-bits-please-0123456789}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-noop}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - attachments-data:/app/uploads
+
+volumes:
+  postgres-data:
+  attachments-data:
