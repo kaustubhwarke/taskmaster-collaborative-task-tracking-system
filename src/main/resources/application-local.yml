@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    com.taskmaster: DEBUG
+    org.hibernate.SQL: DEBUG
+
+taskmaster:
+  ai:
+    provider: noop

@@ -1,0 +1,12 @@
+package com.taskmaster.comment.repository;
+
+import com.taskmaster.comment.domain.Comment;
+import java.util.UUID;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CommentRepository extends JpaRepository<Comment, UUID> {
+
+    Page<Comment> findByTaskId(UUID taskId, Pageable pageable);
+}
